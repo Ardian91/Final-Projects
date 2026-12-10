@@ -1,7 +1,11 @@
 # Library Management System
 Members:
 
-Ardian Saptaguna Yudistira - 5025241079
+
+| Name           | NRP        | Responsibility |
+| ---            | ---        |---   |
+| Ardian Saptaguna Yudistira | 5025241079 | |
+| Ahmad Farras Favian Al Efasi | 5025251005 | |
 
 This project is an application that manages the library's daily operations, from book inventory to borrowing and returning books.
 
