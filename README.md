@@ -9,8 +9,6 @@ This project is an application that manages the library's daily operations, from
 | Ahmad Farras Favian Al Efasi | 5025251005 | Member management and borrowing/returning |
 | Maulana Anugra Putra | 5025251159 | Reservations, fines, and dashboard |
 
-
-
 ### Main features
 | Module | Features |
 | --- | --- |
@@ -21,3 +19,17 @@ This project is an application that manages the library's daily operations, from
 | Reservation Management | Reserve books that are currently unavailable |
 | Fine Management | Calculate overdue fines|
 | Dashboard | Display popular books, active loans, and overdue books |
+
+### Database structure
+| Table | Purpose |
+| --- | --- |
+| users | Login credentials and user roles |
+| members | Library member information |
+| books | Book information |
+| authors | Author information |
+| categories | Book categories |
+| book_authors | Many-to-many relationships between books and authors |
+| book_copies | Individual physical copies of books |
+| loans | Borrowing and returning transactions |
+| reservations | Book reservation records |
+| fines | Overdue fine records |
