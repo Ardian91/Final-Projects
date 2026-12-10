@@ -6,6 +6,7 @@ Members:
 | ---            | ---        |---   |
 | Ardian Saptaguna Yudistira | 5025241079 | |
 | Ahmad Farras Favian Al Efasi | 5025251005 | |
+| Maulana Anugra Putra | 5025251159 | |
 
 This project is an application that manages the library's daily operations, from book inventory to borrowing and returning books.
 
