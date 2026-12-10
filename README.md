@@ -15,7 +15,6 @@ This project is an application that manages the library's daily operations, from
 | Book Management | Add, view, edit, delete books |
 | Category Management | Organize books by genre, subject, or category |
 | Member Management | Register and manage library members |
-| Member Management | Register and manage library members |
 | Borrowing Management | Borrow, return, and renew books |
 | Reservation Management | Reserve books that are currently unavailable |
 | Fine Management | Calculate overdue fines|
