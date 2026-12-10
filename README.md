@@ -1,6 +1,7 @@
 # Library Management System
-### Members
+This project is an application that manages the library's daily operations, from book inventory to borrowing and returning books.
 
+### Members
 
 | Name           | NRP        | Responsibility |
 | ---            | ---        |---   |
@@ -8,7 +9,7 @@
 | Ahmad Farras Favian Al Efasi | 5025251005 | Member management and borrowing/returning |
 | Maulana Anugra Putra | 5025251159 | Reservations, fines, and dashboard |
 
-This project is an application that manages the library's daily operations, from book inventory to borrowing and returning books.
+
 
 ### Main features
 | Module | Features |
