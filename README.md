@@ -42,3 +42,9 @@ The database will support five main operations:
 3. Managing borrowing and returning transactions.
 4. Managing book reservations.
 5. Managing overdue fines.
+
+### Database relationship
+
+Here is how the tables connect to each other.
+<img width="2097" height="1161" alt="image" src="https://github.com/user-attachments/assets/823788f4-ba0a-4224-9467-a3c68f45209e" />
+
