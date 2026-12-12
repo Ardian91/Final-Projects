@@ -33,3 +33,12 @@ This project is an application that manages the library's daily operations, from
 | loans | Borrowing and returning transactions |
 | reservations | Book reservation records |
 | fines | Overdue fine records |
+
+### Database overview
+The database will support five main operations:
+
+1. Managing books and their physical copies.
+2. Managing library members.
+3. Managing borrowing and returning transactions.
+4. Managing book reservations.
+5. Managing overdue fines.
