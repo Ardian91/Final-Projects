@@ -1,6 +1,24 @@
 # Library Management System
 This project is an application that manages the library's daily operations, from book inventory to borrowing and returning books.
 
+### Members
+
+| Name           | NRP        | Responsibility |
+| ---            | ---        |---   |
+| Ardian Saptaguna Yudistira | 5025241079 | Book, author, and category management |
+| Ahmad Farras Favian Al Efasi | 5025251005 | Member management and borrowing/returning |
+| Maulana Anugra Putra | 5025251159 | Reservations, fines, and dashboard |
+
+### Main features
+| Module | Features |
+| --- | --- |
+| Book Management | Add, view, edit, delete books |
+| Category Management | Organize books by genre, subject, or category |
+| Member Management | Register and manage library members |
+| Borrowing Management | Borrow, return, and renew books |
+| Reservation Management | Reserve books that are currently unavailable |
+| Fine Management | Calculate overdue fines|
+| Dashboard | Display popular books, active loans, and overdue books |
 ### Project Structure
 
 ```
@@ -50,24 +68,7 @@ library-management/
 └── index.php
 
 ```
-### Members
 
-| Name           | NRP        | Responsibility |
-| ---            | ---        |---   |
-| Ardian Saptaguna Yudistira | 5025241079 | Book, author, and category management |
-| Ahmad Farras Favian Al Efasi | 5025251005 | Member management and borrowing/returning |
-| Maulana Anugra Putra | 5025251159 | Reservations, fines, and dashboard |
-
-### Main features
-| Module | Features |
-| --- | --- |
-| Book Management | Add, view, edit, delete books |
-| Category Management | Organize books by genre, subject, or category |
-| Member Management | Register and manage library members |
-| Borrowing Management | Borrow, return, and renew books |
-| Reservation Management | Reserve books that are currently unavailable |
-| Fine Management | Calculate overdue fines|
-| Dashboard | Display popular books, active loans, and overdue books |
 
 ### Database structure
 | Table | Purpose |
