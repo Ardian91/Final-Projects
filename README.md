@@ -45,6 +45,17 @@ The database will support five main operations:
 
 ### Database relationship
 
-Here is how the tables connect to each other.
+Here is how the tables connect to each other:
 <img width="2097" height="1161" alt="image" src="https://github.com/user-attachments/assets/823788f4-ba0a-4224-9467-a3c68f45209e" />
 
+| Relationship | Type | Explanation |
+| --- | --- | --- |
+| users → members | 1:0..1 | A user account can have one member profile |
+| categories → books | 1:N | One category contains many books |
+| books → book_copies | 1:N | One book can have many physical copies |
+| books → authors | M:N | Books and authors are connected through book_authors |
+| members → loans | 1:N | One member can have many loan records |
+| book_copies → loans | 1:N | One physical copy can appear in multiple historical loan records |
+| loans → fines | 1:0..1 | A loan can have zero or one fine |
+| members → reservations | 1:N | One member can make multiple reservations |
+| books → reservations | 1:N | One book can have multiple reservations |
