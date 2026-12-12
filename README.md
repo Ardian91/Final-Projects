@@ -47,7 +47,7 @@ library-management/
 │   ├── js/
 │   └── images/
 │
-└── index.php|
+└── index.php
 
 ```
 ### Members
