@@ -27,8 +27,8 @@ library-management/
 ├── db/
 │   └── schema.sql
 │
-├── templates/
-│   └── dashboard.html
+├── dashboard/
+│   └── index.php
 │
 ├── config/
 │   └── database.php
