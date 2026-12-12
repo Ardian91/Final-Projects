@@ -1,6 +1,55 @@
 # Library Management System
 This project is an application that manages the library's daily operations, from book inventory to borrowing and returning books.
 
+### Project Structure
+
+```
+library-management/
+│
+├── db/
+│   └── schema.sql
+│
+├── templates/
+│   └── dashboard.html
+│
+├── config/
+│   └── database.php
+│
+├── includes/
+│   ├── header.php
+│   ├── navbar.php
+│   ├── sidebar.php
+│   ├── footer.php
+│   └── auth_check.php
+│
+├── auth/
+│   ├── login.php
+│   └── logout.php
+│
+├── members/
+│   ├── index.php
+│   ├── create.php
+│   ├── edit.php
+│   └── detail.php
+│
+├── loans/
+│   ├── index.php
+│   ├── borrow.php
+│   ├── return.php
+│   └── history.php
+│
+├── books/              (Ardian)
+├── reservations/       (Maulana)
+├── fines/              (Maulana)
+│
+├── assets/
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
+└── index.php|
+
+```
 ### Members
 
 | Name           | NRP        | Responsibility |
