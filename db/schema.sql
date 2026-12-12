@@ -130,7 +130,6 @@ CREATE TABLE loans (
   id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
   member_id     INT UNSIGNED NOT NULL,
   copy_id       INT UNSIGNED NOT NULL,
-  processed_by  INT UNSIGNED NULL,              -- librarian (users.id) who handled it
   loan_date     DATE NOT NULL DEFAULT (CURRENT_DATE),
   due_date      DATE NOT NULL,
   return_date   DATE NULL,
@@ -146,9 +145,6 @@ CREATE TABLE loans (
   CONSTRAINT fk_loans_copy
     FOREIGN KEY (copy_id) REFERENCES book_copies (id)
     ON DELETE RESTRICT ON UPDATE CASCADE,
-  CONSTRAINT fk_loans_processed_by
-    FOREIGN KEY (processed_by) REFERENCES users (id)
-    ON DELETE SET NULL ON UPDATE CASCADE,
   CONSTRAINT chk_loans_dates CHECK (due_date >= loan_date)
 ) ENGINE=InnoDB;
 
@@ -175,12 +171,11 @@ CREATE TABLE reservations (
 ) ENGINE=InnoDB;
 
 -- ------------------------------------------------------------
--- fines: overdue fine records (one per loan)
+-- fines: overdue fine records (a loan has zero or one fine)
 -- ------------------------------------------------------------
 CREATE TABLE fines (
   id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
   loan_id      INT UNSIGNED NOT NULL,
-  member_id    INT UNSIGNED NOT NULL,
   days_overdue INT UNSIGNED NOT NULL DEFAULT 0,
   amount       DECIMAL(10,2) NOT NULL DEFAULT 0.00,
   status       ENUM('unpaid', 'paid', 'waived') NOT NULL DEFAULT 'unpaid',
@@ -188,12 +183,9 @@ CREATE TABLE fines (
   paid_at      DATETIME NULL,
   PRIMARY KEY (id),
   UNIQUE KEY uq_fines_loan (loan_id),
-  KEY idx_fines_member_status (member_id, status),
+  KEY idx_fines_status (status),
   CONSTRAINT fk_fines_loan
     FOREIGN KEY (loan_id) REFERENCES loans (id)
-    ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT fk_fines_member
-    FOREIGN KEY (member_id) REFERENCES members (id)
     ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT chk_fines_amount CHECK (amount >= 0)
 ) ENGINE=InnoDB;
