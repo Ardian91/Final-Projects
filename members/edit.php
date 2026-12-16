@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/auth_check.php';
-require_once __DIR__ . '/../config/database.example.php'; # change later!
+require_once __DIR__ . '/../config/database.php'; # change later!
 
 require_role(['admin', 'librarian']);
 
