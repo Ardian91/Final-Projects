@@ -86,3 +86,140 @@ th { color: var(--muted); font-weight: 600; font-size: 13px; }
 .muted { color: var(--muted); font-size: 13px; }
 .badge-warn { background: #fff4e0; color: #9a6200; }
 .badge-muted { background: #eceff2; color: #5b6672; }
+
+/* ---- 1. Make forms & buttons look good automatically (even without classes) ---- */
+.panel form {
+    max-width: 560px;
+}
+
+/* Support both .form-row and common class names like .form-group / .field */
+.form-row,
+.form-group,
+.field,
+.panel form > div {
+    margin-bottom: 16px;
+}
+
+.panel label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.panel input[type="text"],
+.panel input[type="email"],
+.panel input[type="tel"],
+.panel input[type="number"],
+.panel input[type="password"],
+.panel input[type="date"],
+.panel select,
+.panel textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit; /* Fixes monospace font in textarea */
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.panel input:focus,
+.panel select:focus,
+.panel textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(47, 93, 158, 0.12);
+}
+
+.panel textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Helper / hint text inside forms */
+.panel form p,
+.form-hint {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 12px 0 18px;
+}
+
+/* ---- 2. Style default buttons & action links ---- */
+.btn,
+.panel button[type="submit"],
+.panel input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.15s, background 0.15s;
+}
+
+.btn:hover,
+.panel button[type="submit"]:hover {
+    opacity: 0.9;
+}
+
+/* Secondary / Cancel buttons & links next to primary buttons */
+.btn-secondary,
+.panel button[type="button"],
+.panel a.btn-cancel {
+    background: #e9edf2;
+    color: var(--text);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+/* Align action buttons nicely in a row */
+.form-actions,
+.detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* ---- 3. Clean layout for "Member Details" page ---- */
+.detail-list {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 12px 16px;
+    margin: 16px 0 24px;
+    font-size: 14px;
+}
+
+.detail-list dt {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.detail-list dd {
+    margin: 0;
+    color: var(--text);
+}
+
+@media (max-width: 560px) {
+    .detail-list {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+    .detail-list dd {
+        margin-bottom: 12px;
+    }
+}
