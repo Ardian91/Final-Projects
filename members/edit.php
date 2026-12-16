@@ -1,9 +1,13 @@
-
 <?php
 require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../config/database.example.php'; # change later!
 
 require_role(['admin', 'librarian']);
+
+// Days a member stays deactivated before the membership is deleted.
+if (!defined('DEACTIVATION_DAYS')) {
+    define('DEACTIVATION_DAYS', 30);
+}
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
@@ -13,13 +17,24 @@ if (!$id || $id <= 0) {
 }
 
 // Retrieve the existing member.
-$stmt = $pdo->prepare("SELECT * FROM members WHERE id = ?");
+$stmt = $pdo->prepare("
+    SELECT m.*,
+        (m.deactivated_at + INTERVAL " . DEACTIVATION_DAYS . " DAY <= NOW()) AS is_expired
+    FROM members m
+    WHERE m.id = ?
+");
 $stmt->execute([$id]);
 $member = $stmt->fetch();
 
 if (!$member) {
     http_response_code(404);
     exit('Member not found.');
+}
+
+// Deactivation period is over: the member list page deletes the membership.
+if ($member['status'] === 'suspended' && (int) $member['is_expired'] === 1) {
+    header('Location: ' . BASE_URL . '/members/index.php');
+    exit;
 }
 
 $pageTitle = 'Edit Member';
@@ -42,7 +57,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
     $phone = trim($_POST['phone'] ?? '');
     $address = trim($_POST['address'] ?? '');
-    $status = $_POST['status'] ?? '';
+
+    // Deactivated members are managed via the Deactivate/Reactivate buttons
+    // on the details page, so their status cannot be changed here.
+    $status = $member['status'] === 'suspended'
+        ? 'suspended'
+        : ($_POST['status'] ?? '');
 
     // Validate CSRF token.
     if (
@@ -76,7 +96,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Validate membership status.
-    $allowedStatuses = ['active', 'suspended', 'expired'];
+    // 'suspended' (deactivated) is only set via the Deactivate button.
+    $allowedStatuses = $member['status'] === 'suspended'
+        ? ['suspended']
+        : ['active', 'expired'];
 
     if (!in_array($status, $allowedStatuses, true)) {
         $errors[] = 'Invalid membership status.';
@@ -212,22 +235,22 @@ require __DIR__ . '/../includes/header.php';
 
         <div class="form-group">
             <label for="status">Membership Status</label>
-            <select id="status" name="status" required>
-                <option value="active"
-                    <?= $status === 'active' ? 'selected' : '' ?>>
-                    Active
-                </option>
+            <?php if ($member['status'] === 'suspended'): ?>
+                <input type="text" value="Deactivated" disabled>
+                <small>Use "Reactivate Member" on the details page to change this.</small>
+            <?php else: ?>
+                <select id="status" name="status" required>
+                    <option value="active"
+                        <?= $status === 'active' ? 'selected' : '' ?>>
+                        Active
+                    </option>
 
-                <option value="suspended"
-                    <?= $status === 'suspended' ? 'selected' : '' ?>>
-                    Suspended
-                </option>
-
-                <option value="expired"
-                    <?= $status === 'expired' ? 'selected' : '' ?>>
-                    Expired
-                </option>
-            </select>
+                    <option value="expired"
+                        <?= $status === 'expired' ? 'selected' : '' ?>>
+                        Expired
+                    </option>
+                </select>
+            <?php endif; ?>
         </div>
 
         <button type="submit">Save Changes</button>
@@ -239,4 +262,3 @@ require __DIR__ . '/../includes/header.php';
 </div>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
-
