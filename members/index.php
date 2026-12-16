@@ -1,9 +1,48 @@
-
 <?php
 require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../config/database.example.php'; # change later!
 
 require_role(['admin', 'librarian']);
+
+// Days a member stays deactivated before the membership is deleted.
+if (!defined('DEACTIVATION_DAYS')) {
+    define('DEACTIVATION_DAYS', 30);
+}
+
+/**
+ * Permanently delete members deactivated for DEACTIVATION_DAYS days or more,
+ * together with their loans, reservations, fines (cascade) and member login.
+ */
+function purge_expired_members(PDO $pdo): void
+{
+    $expired = $pdo->query(
+        "SELECT id, user_id FROM members
+         WHERE status = 'suspended'
+           AND deactivated_at IS NOT NULL
+           AND deactivated_at + INTERVAL " . DEACTIVATION_DAYS . " DAY <= NOW()"
+    )->fetchAll();
+
+    foreach ($expired as $m) {
+        $pdo->beginTransaction();
+        try {
+            // loans/reservations use ON DELETE RESTRICT, so delete them first.
+            $pdo->prepare("DELETE FROM reservations WHERE member_id = ?")->execute([$m['id']]);
+            $pdo->prepare("DELETE FROM loans WHERE member_id = ?")->execute([$m['id']]);
+            $pdo->prepare("DELETE FROM members WHERE id = ?")->execute([$m['id']]);
+
+            if ($m['user_id'] !== null) {
+                $pdo->prepare("DELETE FROM users WHERE id = ? AND role = 'member'")
+                    ->execute([$m['user_id']]);
+            }
+            $pdo->commit();
+        } catch (Throwable $ex) {
+            $pdo->rollBack();
+        }
+    }
+}
+
+// Delete members whose deactivation period has ended.
+purge_expired_members($pdo);
 
 $pageTitle = 'Member Management';
 $activeMenu = 'members';
@@ -24,7 +63,10 @@ $sql = "
         email,
         phone,
         joined_date,
-        status
+        status,
+        GREATEST(0, CEIL(TIMESTAMPDIFF(
+            SECOND, NOW(), deactivated_at + INTERVAL " . DEACTIVATION_DAYS . " DAY
+        ) / 86400)) AS days_left
     FROM members
 ";
 
@@ -111,9 +153,16 @@ require __DIR__ . '/../includes/header.php';
                             <td><?= e($member['joined_date']) ?></td>
 
                             <td>
-                                <span class="badge">
-                                    <?= e(ucfirst($member['status'])) ?>
-                                </span>
+                                <?php if ($member['status'] === 'suspended'): ?>
+                                    <span class="badge badge-danger">Deactivated</span>
+                                    <?php if ($member['days_left'] !== null): ?>
+                                        <small>(deleted in <?= (int) $member['days_left'] ?> day(s))</small>
+                                    <?php endif; ?>
+                                <?php else: ?>
+                                    <span class="badge">
+                                        <?= e(ucfirst($member['status'])) ?>
+                                    </span>
+                                <?php endif; ?>
                             </td>
 
                             <td>
