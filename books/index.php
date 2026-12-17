@@ -8,7 +8,10 @@ $cat = (int) ($_GET['category'] ?? 0);
 $sql = "
     SELECT b.id, b.isbn, b.title, b.publisher, b.publication_year,
            c.name AS category,
-           GROUP_CONCAT(a.name ORDER BY a.name SEPARATOR ', ') AS authors
+           GROUP_CONCAT(a.name ORDER BY a.name SEPARATOR ', ') AS authors,
+           (SELECT COUNT(*) FROM book_copies bc WHERE bc.book_id = b.id) AS copies_total,
+           (SELECT COUNT(*) FROM book_copies bc
+             WHERE bc.book_id = b.id AND bc.status = 'available')      AS copies_available
     FROM books b
     LEFT JOIN categories  c  ON c.id = b.category_id
     LEFT JOIN book_authors ba ON ba.book_id = b.id
@@ -61,20 +64,43 @@ require __DIR__ . '/../includes/header.php';
 
     <table>
         <thead>
-            <tr><th>Title</th><th>Authors</th><th>Category</th><th>Year</th><th>ISBN</th><th></th></tr>
+            <tr>
+                <th>Title</th>
+                <th>Authors</th>
+                <th>Category</th>
+                <th>Year</th>
+                <th>ISBN</th>
+                <th class="num">Copies</th>
+                <th></th>
+            </tr>
         </thead>
         <tbody>
         <?php if (!$books): ?>
-            <tr><td colspan="6" class="empty">No books found.</td></tr>
+            <tr><td colspan="7" class="empty">No books found.</td></tr>
         <?php endif; ?>
-        <?php foreach ($books as $b): ?>
+        <?php foreach ($books as $b):
+            $total = (int) $b['copies_total'];
+            $avail = (int) $b['copies_available'];
+            // Colour code: nothing available & something in stock → warning badge;
+            // no copies at all → muted dash.
+        ?>
             <tr>
                 <td><?= e($b['title']) ?></td>
                 <td><?= e($b['authors'] ?? '—') ?></td>
                 <td><?= e($b['category'] ?? '—') ?></td>
                 <td><?= e($b['publication_year'] ?? '—') ?></td>
                 <td><?= e($b['isbn'] ?? '—') ?></td>
+                <td class="num">
+                    <?php if ($total === 0): ?>
+                        <span class="muted">—</span>
+                    <?php elseif ($avail === 0): ?>
+                        <span class="badge badge-danger">0 / <?= $total ?></span>
+                    <?php else: ?>
+                        <span class="badge badge-ok"><?= $avail ?> / <?= $total ?></span>
+                    <?php endif; ?>
+                </td>
                 <td>
+                    <a href="copies.php?book_id=<?= (int)$b['id'] ?>">Copies</a>
                     <?php if (is_staff()): ?>
                         <a href="edit.php?id=<?= (int)$b['id'] ?>">Edit</a>
                         <a href="delete.php?id=<?= (int)$b['id'] ?>"
