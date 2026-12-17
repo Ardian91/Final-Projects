@@ -4,6 +4,7 @@ $menu = [
     'books'        => ['Books',        '/books/index.php'],
     'members'      => ['Members',      '/members/index.php'],
     'loans'        => ['Loans',        '/loans/index.php'],
+    'loan_history' => ['Loan History', '/loans/history.php'],
     'reservations' => ['Reservations', '/reservations/index.php'],
     'fines'        => ['Fines',        '/fines/index.php'],
 ];
