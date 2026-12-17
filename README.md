@@ -9,7 +9,7 @@ This project is an application that manages the library's daily operations, from
 | Ahmad Farras Favian Al Efasi | 5025251005 | Member management and borrowing/returning |
 | Maulana Anugra Putra | 5025251159 | Reservations, fines, and dashboard |
 
-### Main features
+### Main Features
 | Module | Features |
 | --- | --- |
 | Book Management | Add, view, edit, delete books |
@@ -19,6 +19,8 @@ This project is an application that manages the library's daily operations, from
 | Reservation Management | Reserve books that are currently unavailable |
 | Fine Management | Calculate overdue fines|
 | Dashboard | Display popular books, active loans, and overdue books |
+
+
 ### Project Structure
 
 ```
@@ -100,7 +102,8 @@ library-management/
 ```
 
 
-### Database structure
+### Database Structure
+
 | Table | Purpose |
 | --- | --- |
 | users | Login credentials and user roles |
@@ -123,7 +126,7 @@ The database will support five main operations:
 4. Managing book reservations.
 5. Managing overdue fines.
 
-### Database relationship
+### Database Relationship
 
 Here is how the tables connect to each other:
 <img width="2097" height="1161" alt="image" src="https://github.com/user-attachments/assets/823788f4-ba0a-4224-9467-a3c68f45209e" />
