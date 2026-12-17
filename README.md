@@ -9,7 +9,7 @@ This project is an application that manages the library's daily operations, from
 | Ahmad Farras Favian Al Efasi | 5025251005 | Member management and borrowing/returning |
 | Maulana Anugra Putra | 5025251159 | Reservations, fines, and dashboard |
 
-### Main features
+### Main Features
 | Module | Features |
 | --- | --- |
 | Book Management | Add, view, edit, delete books |
@@ -19,58 +19,91 @@ This project is an application that manages the library's daily operations, from
 | Reservation Management | Reserve books that are currently unavailable |
 | Fine Management | Calculate overdue fines|
 | Dashboard | Display popular books, active loans, and overdue books |
+
+
 ### Project Structure
 
 ```
+
 library-management/
 │
-├── db/
-│   └── schema.sql
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── .gitkeep
+│   └── images/
+│       ├── .gitkeep
+│       └── [Book cover images]
+│
+├── auth/                       (Not present yet)
+│
+├── books/
+│   ├── _bootstrap.php
+│   ├── api_books.php
+│   ├── api_copies.php
+│   ├── api_search.php
+│   ├── copies.php
+│   ├── copy_delete.php
+│   ├── copy_form.php
+│   ├── create.php
+│   ├── delete.php
+│   ├── edit.php
+│   └── index.php
+│
+├── config/
+│   ├── config.php
+│   └── database.example.php
 │
 ├── dashboard/
 │   └── index.php
 │
-├── config/
-│   └── database.php
+├── db/
+│   ├── schema.sql
+│   └── seed.sql
+│
+├── fines/
+│   ├── index.php
+│   ├── pay.php
+│   └── waive.php
 │
 ├── includes/
+│   ├── auth_check.php
+│   ├── fine_functions.php
+│   ├── flash.php
+│   ├── footer.php
 │   ├── header.php
 │   ├── navbar.php
-│   ├── sidebar.php
-│   ├── footer.php
-│   └── auth_check.php
-│
-├── auth/
-│   ├── login.php
-│   └── logout.php
-│
-├── members/
-│   ├── index.php
-│   ├── create.php
-│   ├── edit.php
-│   └── detail.php
+│   ├── reservation_functions.php
+│   ├── security.php
+│   └── sidebar.php
 │
 ├── loans/
-│   ├── index.php
 │   ├── borrow.php
-│   ├── return.php
-│   └── history.php
+│   ├── index.php
+│   └── return.php
 │
-├── books/              (Ardian)
-├── reservations/       (Maulana)
-├── fines/              (Maulana)
+├── members/
+│   ├── create.php
+│   ├── detail.php
+│   ├── edit.php
+│   └── index.php
 │
-├── assets/
-│   ├── css/
-│   ├── js/
-│   └── images/
+├── reservations/
+│   ├── cancel.php
+│   ├── create.php
+│   └── index.php
 │
-└── index.php
+├── .gitignore
+├── index.php
+└── README.md
+
 
 ```
 
 
-### Database structure
+### Database Structure
+
 | Table | Purpose |
 | --- | --- |
 | users | Login credentials and user roles |
@@ -93,7 +126,7 @@ The database will support five main operations:
 4. Managing book reservations.
 5. Managing overdue fines.
 
-### Database relationship
+### Database Relationship
 
 Here is how the tables connect to each other:
 <img width="2097" height="1161" alt="image" src="https://github.com/user-attachments/assets/823788f4-ba0a-4224-9467-a3c68f45209e" />
