@@ -3,7 +3,7 @@ require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../config/database.php';
 require_role(['admin', 'librarian']);
 
-// ---- Filters ---------------------------------------------------------------
+// Filters 
 $statuses = ['active', 'overdue', 'returned', 'lost'];
 $filter   = $_GET['status'] ?? '';
 if (!in_array($filter, $statuses, true)) {
@@ -11,7 +11,7 @@ if (!in_array($filter, $statuses, true)) {
 }
 $search = trim($_GET['search'] ?? '');
 
-// ---- Summary cards ---------------------------------------------------------
+// Summary cards 
 $stats = $pdo->query("
     SELECT
         COALESCE(SUM(CASE
@@ -31,7 +31,7 @@ $stats = $pdo->query("
     FROM loans l
 ")->fetch();
 
-// ---- Loan records ----------------------------------------------------------
+// Loan records 
 $sql = "
     SELECT
         l.id,
