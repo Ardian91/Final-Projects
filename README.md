@@ -22,50 +22,80 @@ This project is an application that manages the library's daily operations, from
 ### Project Structure
 
 ```
+
 library-management/
 │
-├── db/
-│   └── schema.sql
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── .gitkeep
+│   └── images/
+│       ├── .gitkeep
+│       └── [Book cover images]
+│
+├── auth/                       (Not present yet)
+│
+├── books/
+│   ├── _bootstrap.php
+│   ├── api_books.php
+│   ├── api_copies.php
+│   ├── api_search.php
+│   ├── copies.php
+│   ├── copy_delete.php
+│   ├── copy_form.php
+│   ├── create.php
+│   ├── delete.php
+│   ├── edit.php
+│   └── index.php
+│
+├── config/
+│   ├── config.php
+│   └── database.example.php
 │
 ├── dashboard/
 │   └── index.php
 │
-├── config/
-│   └── database.php
+├── db/
+│   ├── schema.sql
+│   └── seed.sql
+│
+├── fines/
+│   ├── index.php
+│   ├── pay.php
+│   └── waive.php
 │
 ├── includes/
+│   ├── auth_check.php
+│   ├── fine_functions.php
+│   ├── flash.php
+│   ├── footer.php
 │   ├── header.php
 │   ├── navbar.php
-│   ├── sidebar.php
-│   ├── footer.php
-│   └── auth_check.php
-│
-├── auth/
-│   ├── login.php
-│   └── logout.php
-│
-├── members/
-│   ├── index.php
-│   ├── create.php
-│   ├── edit.php
-│   └── detail.php
+│   ├── reservation_functions.php
+│   ├── security.php
+│   └── sidebar.php
 │
 ├── loans/
-│   ├── index.php
 │   ├── borrow.php
-│   ├── return.php
-│   └── history.php
+│   ├── index.php
+│   └── return.php
 │
-├── books/              (Ardian)
-├── reservations/       (Maulana)
-├── fines/              (Maulana)
+├── members/
+│   ├── create.php
+│   ├── detail.php
+│   ├── edit.php
+│   └── index.php
 │
-├── assets/
-│   ├── css/
-│   ├── js/
-│   └── images/
+├── reservations/
+│   ├── cancel.php
+│   ├── create.php
+│   └── index.php
 │
-└── index.php
+├── .gitignore
+├── index.php
+└── README.md
+
 
 ```
 
