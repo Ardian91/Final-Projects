@@ -9,7 +9,7 @@ define('BASE_URL', '/library-management');
 
 // Turn this to true once auth/login.php is finished.
 // While false, protected pages open without logging in (development only).
-define('AUTH_REQUIRED', false);
+define('AUTH_REQUIRED', true);
 
 // Short helper to safely print text in HTML (prevents XSS). Usage: echo e($value);
 function e($value): string

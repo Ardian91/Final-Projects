@@ -8,14 +8,15 @@
 USE library;
 
 -- ------------------------------------------------------------
--- users (password_hash values are FAKE placeholders - not for real logins)
+-- users: DEV ACCOUNTS ONLY. Every account below has the password  password123
+-- (usernames: admin, librarian1, budi, siti, andi). Never keep these in a real deployment.
 -- ------------------------------------------------------------
 INSERT INTO users (id, username, password_hash, role) VALUES
-  (1, 'admin',      'FAKE_HASH_replace_in_backend', 'admin'),
-  (2, 'librarian1', 'FAKE_HASH_replace_in_backend', 'librarian'),
-  (3, 'budi',       'FAKE_HASH_replace_in_backend', 'member'),
-  (4, 'siti',       'FAKE_HASH_replace_in_backend', 'member'),
-  (5, 'andi',       'FAKE_HASH_replace_in_backend', 'member');
+  (1, 'admin',      '$2y$10$vaCSJy8/ZGf2xAHo786UAOpGaWRri4wuotl4NMq21F8zFtSFl7JPK', 'admin'),
+  (2, 'librarian1', '$2y$10$vaCSJy8/ZGf2xAHo786UAOpGaWRri4wuotl4NMq21F8zFtSFl7JPK', 'librarian'),
+  (3, 'budi',       '$2y$10$vaCSJy8/ZGf2xAHo786UAOpGaWRri4wuotl4NMq21F8zFtSFl7JPK', 'member'),
+  (4, 'siti',       '$2y$10$vaCSJy8/ZGf2xAHo786UAOpGaWRri4wuotl4NMq21F8zFtSFl7JPK', 'member'),
+  (5, 'andi',       '$2y$10$vaCSJy8/ZGf2xAHo786UAOpGaWRri4wuotl4NMq21F8zFtSFl7JPK', 'member');
 
 -- ------------------------------------------------------------
 -- members (first 3 have login accounts, the rest don't)
@@ -33,11 +34,10 @@ INSERT INTO members (id, user_id, member_code, full_name, email, phone, address,
 -- ------------------------------------------------------------
 INSERT INTO categories (id, name, description) VALUES
   (1, 'Computer Science', 'Programming, algorithms, and software engineering'),
-  (2, 'Novel',          'A long, complex work of prose fiction'),
-  (3, 'History',          'Nonfiction works documenting and analyzing past events, people, and civilizations'),
-  (4, 'Science',          'Exploration of the natural world, universe, and scientific discovery'),
-  (5, 'Self-Development', 'Tools and inspiration for lifelong learning with habits, productivity, and personal growth'),
-  (6, 'Comic',            'A set of stories told in pictures');
+  (2, 'Fiction',          'Novels and short stories'),
+  (3, 'History',          'World and national history'),
+  (4, 'Science',          'Natural sciences and popular science'),
+  (5, 'Self-Development', 'Habits, productivity, and personal growth');
 
 -- ------------------------------------------------------------
 -- authors
@@ -52,9 +52,7 @@ INSERT INTO authors (id, name) VALUES
   (7,  'Andrea Hirata'),
   (8,  'Yuval Noah Harari'),
   (9,  'Stephen Hawking'),
-  (10, 'James Clear'),
-  (11, 'Tatsuki Fujimoto'),
-  (12, 'Grant Morrison');
+  (10, 'James Clear');
 
 -- ------------------------------------------------------------
 -- books (ISBNs are placeholders, not real)
@@ -67,11 +65,7 @@ INSERT INTO books (id, isbn, title, category_id, publisher, publication_year) VA
   (5, '000-0-00-000005-5', 'Laskar Pelangi',                 2, 'Bentang Pustaka',  2005),
   (6, '000-0-00-000006-6', 'Sapiens',                        3, 'Harper',           2015),
   (7, '000-0-00-000007-7', 'A Brief History of Time',        4, 'Bantam Books',     1988),
-  (8, '000-0-00-000008-8', 'Atomic Habits',                  5, 'Avery',            2018),
-  (9, '978-623-03-1488-9',    'Look Back',                   6, 'm&c!',             2024),
-  (10, '978-623-03-1516-9', 'Goodbye, Eri',                 6, 'm&c!',             2024),
-  (11, '978-1-77952-725-7', 'All-Star Superman: DC Compact Comics Edition', 6, 'DC Comics', 2024),
-  (12, '978-1-77952-733-2', 'Wonder Woman: Earth One: DC Compact Comics Edition', 6, 'DC Comics', 2024);
+  (8, '000-0-00-000008-8', 'Atomic Habits',                  5, 'Avery',            2018);
 
 INSERT INTO book_authors (book_id, author_id) VALUES
   (1, 1),
@@ -81,9 +75,7 @@ INSERT INTO book_authors (book_id, author_id) VALUES
   (5, 7),
   (6, 8),
   (7, 9),
-  (8, 10),
-  (10, 11), (11, 11),
-  (11, 12), (11, 13);
+  (8, 10);
 
 -- ------------------------------------------------------------
 -- book_copies (statuses match the active/overdue loans below)
