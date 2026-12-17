@@ -177,7 +177,7 @@ The SQL schema is written for MySQL 8.
 
 ### 1. Place the project in `htdocs`
 
-Extract the project into your XAMPP `htdocs` directory. The expected folder name is `library-management`.
+Extract the project into your XAMPP `htdocs` directory. The expected folder name is `library-management`. Immediately rename the folder if the name is still: `Final-Projects` or `Final-Projects-Main` after the extraction.
 
 Example:
 
