@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/_bootstrap.php';
+require_once __DIR__ . '/../includes/book_cover.php';
 
 // Members may read; creating/editing/deleting is staff-only (checked in those files).
 $q   = trim($_GET['q'] ?? '');
@@ -65,6 +66,7 @@ require __DIR__ . '/../includes/header.php';
     <table>
         <thead>
             <tr>
+                <th></th>
                 <th>Title</th>
                 <th>Authors</th>
                 <th>Category</th>
@@ -76,7 +78,7 @@ require __DIR__ . '/../includes/header.php';
         </thead>
         <tbody>
         <?php if (!$books): ?>
-            <tr><td colspan="7" class="empty">No books found.</td></tr>
+            <tr><td colspan="8" class="empty">No books found.</td></tr>
         <?php endif; ?>
         <?php foreach ($books as $b):
             $total = (int) $b['copies_total'];
@@ -85,6 +87,15 @@ require __DIR__ . '/../includes/header.php';
             // no copies at all → muted dash.
         ?>
             <tr>
+                <td>
+                    <?php $cover = book_cover_url($b['title']); ?>
+                    <?php if ($cover !== null): ?>
+                        <img class="book-cover" width="48" height="68" style="width:48px;height:68px;object-fit:cover;" loading="lazy" src="<?= e($cover) ?>"
+                             alt="Cover of <?= e($b['title']) ?>">
+                    <?php else: ?>
+                        <div class="book-cover book-cover-empty" style="width:48px;height:68px;" title="No cover image">📖</div>
+                    <?php endif; ?>
+                </td>
                 <td><?= e($b['title']) ?></td>
                 <td><?= e($b['authors'] ?? '—') ?></td>
                 <td><?= e($b['category'] ?? '—') ?></td>

@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../includes/member_auth.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/reservation_functions.php';
+require_once __DIR__ . '/../includes/book_cover.php';
 
 $member   = require_member($pdo);
 $memberId = (int) $member['id'];
@@ -13,7 +14,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
 
     if ($action === 'reserve') {
-        $result = create_reservation($pdo, $memberId, (int) ($_POST['book_id'] ?? 0));
+        $bookId = (int) ($_POST['book_id'] ?? 0);
+        $result = $bookId > 0
+            ? create_reservation($pdo, $memberId, $bookId)
+            : reservation_result(false, 'Please choose a book first.');
     } elseif ($action === 'cancel') {
         $reservationId = (int) ($_POST['id'] ?? 0);
         $stmt = $pdo->prepare("SELECT id FROM reservations WHERE id = ? AND member_id = ?");
@@ -48,12 +52,16 @@ $reservations = $stmt->fetchAll();
 
 // Books that can be reserved: they have copies, none available, and this member has no active reservation for them.
 $stmt = $pdo->prepare("
-    SELECT b.id, b.title
+    SELECT b.id, b.title,
+           GROUP_CONCAT(a.name ORDER BY a.name SEPARATOR ', ') AS authors
     FROM books b
+    LEFT JOIN book_authors ba ON ba.book_id = b.id
+    LEFT JOIN authors a       ON a.id = ba.author_id
     WHERE EXISTS (SELECT 1 FROM book_copies c WHERE c.book_id = b.id)
       AND NOT EXISTS (SELECT 1 FROM book_copies c WHERE c.book_id = b.id AND c.status = 'available')
       AND NOT EXISTS (SELECT 1 FROM reservations r
                        WHERE r.book_id = b.id AND r.member_id = ? AND r.status IN ('pending', 'ready'))
+    GROUP BY b.id, b.title
     ORDER BY b.title
 ");
 $stmt->execute([$memberId]);
@@ -80,7 +88,7 @@ require __DIR__ . '/../includes/member_header.php';
 
 <?php flash_render(); ?>
 
-<section class="panel form-panel">
+<section class="panel">
     <h2>Reserve a book</h2>
     <p class="muted">
         You can reserve books that currently have no available copy (<?= $activeCount ?> of
@@ -88,22 +96,70 @@ require __DIR__ . '/../includes/member_header.php';
         <?= RESERVATION_PICKUP_DAYS ?> days to pick it up at the library desk; if you miss it, your account is
         suspended for <?= RESERVATION_SUSPEND_DAYS ?> days.
     </p>
+
     <?php if (!$reservable): ?>
         <p class="empty">Nothing to reserve: every book has an available copy (borrow it at the desk), or you already reserved the rest.</p>
     <?php else: ?>
-        <form method="post">
+        <!-- Outside the form on purpose: pressing Enter here must not submit the reservation. -->
+        <input type="search" id="book-search" class="pick-search" autocomplete="off"
+               placeholder="Search by title or author..." aria-label="Search books">
+
+        <form method="post" class="pick-form">
             <input type="hidden" name="action" value="reserve">
-            <div class="form-row">
-                <label for="book_id">Book</label>
-                <select name="book_id" id="book_id" required>
-                    <option value="">-- choose a book --</option>
-                    <?php foreach ($reservable as $b): ?>
-                        <option value="<?= (int) $b['id'] ?>"><?= e($b['title']) ?></option>
-                    <?php endforeach; ?>
-                </select>
+
+            <div class="pick-grid">
+                <?php foreach ($reservable as $b): ?>
+                    <label class="pick-card" data-search="<?= e($b['title'] . ' ' . ($b['authors'] ?? '')) ?>">
+                        <input type="radio" class="pick-radio" name="book_id"
+                               value="<?= (int) $b['id'] ?>" data-title="<?= e($b['title']) ?>">
+                        <span class="pick-body">
+                            <?= book_cover_html($b['title'], 100, 142) ?>
+                            <span class="pick-title"><?= e($b['title']) ?></span>
+                            <?php if (!empty($b['authors'])): ?>
+                                <span class="pick-author"><?= e($b['authors']) ?></span>
+                            <?php endif; ?>
+                        </span>
+                    </label>
+                <?php endforeach; ?>
             </div>
-            <button type="submit" class="btn">Reserve</button>
+
+            <p id="pick-empty" class="empty" style="display:none;">No books match your search.</p>
+
+            <div class="pick-actions">
+                <button type="submit" id="reserve-btn" class="btn">Reserve selected book</button>
+                <span id="chosen-title" class="muted">Choose a book above.</span>
+            </div>
         </form>
+
+        <script>
+        (function () {
+            var search = document.getElementById('book-search');
+            var cards  = document.querySelectorAll('.pick-card');
+            var empty  = document.getElementById('pick-empty');
+            var btn    = document.getElementById('reserve-btn');
+            var chosen = document.getElementById('chosen-title');
+
+            btn.disabled = true;   // enabled once a book is picked (the server checks it too)
+
+            search.addEventListener('input', function () {
+                var q = search.value.trim().toLowerCase();
+                var shown = 0;
+                cards.forEach(function (card) {
+                    var hit = q === '' || card.getAttribute('data-search').toLowerCase().indexOf(q) !== -1;
+                    card.style.display = hit ? '' : 'none';
+                    if (hit) { shown++; }
+                });
+                empty.style.display = shown === 0 ? '' : 'none';
+            });
+
+            document.querySelectorAll('.pick-radio').forEach(function (radio) {
+                radio.addEventListener('change', function () {
+                    btn.disabled = false;
+                    chosen.textContent = 'Selected: ' + radio.getAttribute('data-title');
+                });
+            });
+        })();
+        </script>
     <?php endif; ?>
 </section>
 
@@ -114,11 +170,12 @@ require __DIR__ . '/../includes/member_header.php';
     <?php else: ?>
         <table>
             <thead>
-                <tr><th>Book</th><th>Reserved</th><th>Pickup deadline</th><th>Status</th><th></th></tr>
+                <tr><th></th><th>Book</th><th>Reserved</th><th>Pickup deadline</th><th>Status</th><th></th></tr>
             </thead>
             <tbody>
             <?php foreach ($reservations as $row): ?>
                 <tr>
+                    <td><?= book_cover_html($row['title']) ?></td>
                     <td><?= e($row['title']) ?></td>
                     <td><?= e(res_datetime($row['reserved_at'])) ?></td>
                     <td><?= e(res_datetime($row['expires_at'])) ?></td>

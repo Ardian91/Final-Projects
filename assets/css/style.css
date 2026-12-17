@@ -46,7 +46,7 @@ th { color: var(--muted); font-weight: 600; font-size: 13px; }
 .num { text-align: right; }
 .empty, .more { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
 
-.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #eceff2; color: #5b6672; }
 .badge-danger { background: var(--danger-bg); color: var(--danger); }
 .badge-ok { background: var(--ok-bg); color: var(--ok); }
 
@@ -62,13 +62,8 @@ th { color: var(--muted); font-weight: 600; font-size: 13px; }
 .page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 .page-head h1 { margin: 0; }
 
-.btn { display: inline-block; padding: 8px 16px; border: 0; border-radius: 6px; background: var(--primary); color: #fff; font-size: 14px; cursor: pointer; text-decoration: none; }
-.btn:hover { opacity: .9; }
-.btn-secondary { background: #5b6672; }
-.btn-danger { background: var(--danger); }
-.btn-small { padding: 4px 10px; font-size: 13px; }
 
-.alert { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
+.alert, .alert-success, .alert-error, .alert-warning { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
 .alert-success { background: var(--ok-bg); color: var(--ok); }
 .alert-error { background: var(--danger-bg); color: var(--danger); }
 .alert-warning { background: #fff4e0; color: #9a6200; }
@@ -150,8 +145,7 @@ th { color: var(--muted); font-weight: 600; font-size: 13px; }
 
 /* ---- 2. Style default buttons & action links ---- */
 .btn,
-.panel button[type="submit"],
-.panel input[type="submit"] {
+:where(.panel button[type="submit"], .panel input[type="submit"]) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -169,14 +163,13 @@ th { color: var(--muted); font-weight: 600; font-size: 13px; }
 }
 
 .btn:hover,
-.panel button[type="submit"]:hover {
+:where(.panel button[type="submit"]:hover) {
     opacity: 0.9;
 }
 
 /* Secondary / Cancel buttons & links next to primary buttons */
 .btn-secondary,
-.panel button[type="button"],
-.panel a.btn-cancel {
+:where(.panel button[type="button"], .panel a.btn-cancel) {
     background: #e9edf2;
     color: var(--text);
 }
@@ -184,6 +177,12 @@ th { color: var(--muted); font-weight: 600; font-size: 13px; }
 .btn-danger {
     background: var(--danger);
     color: #fff;
+}
+
+/* Small buttons (table actions). Defined after .btn so the smaller padding wins. */
+.btn.btn-small {
+    padding: 4px 10px;
+    font-size: 13px;
 }
 
 /* Align action buttons nicely in a row */
@@ -222,8 +221,13 @@ th { color: var(--muted); font-weight: 600; font-size: 13px; }
     .detail-list dd {
         margin-bottom: 12px;
     }
-<<<<<<< HEAD
 }
-=======
+
+.book-cover { width: 48px; height: 68px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); background: #eceff2; display: block; }
+.book-cover-empty { display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.panel .toolbar { max-width: none; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.toolbar input[type="search"], .toolbar input[type="text"], .toolbar select {
+    width: auto; min-width: 220px; padding: 8px 10px; border: 1px solid var(--border);
+    border-radius: 6px; font-size: 14px; font-family: inherit; background: #fff;
 }
->>>>>>> ee77ddc400e7aa190c2c00ad166aa7136415a16a

@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../includes/member_auth.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/renewal_functions.php';
+require_once __DIR__ . '/../includes/book_cover.php';
 
 $member   = require_member($pdo);
 $memberId = (int) $member['id'];
@@ -65,12 +66,13 @@ require __DIR__ . '/../includes/member_header.php';
     <?php else: ?>
         <table>
             <thead>
-                <tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Status</th><th class="num">Renewed</th><th></th></tr>
+                <tr><th></th><th>Book</th><th>Borrowed</th><th>Due</th><th>Status</th><th class="num">Renewed</th><th></th></tr>
             </thead>
             <tbody>
             <?php foreach ($activeLoans as $row): ?>
                 <?php $reason = renewal_block_reason($pdo, (int) $row['id'], $memberId); ?>
                 <tr>
+                    <td><?= book_cover_html($row['title']) ?></td>
                     <td><?= e($row['title']) ?></td>
                     <td><?= e(loan_date($row['loan_date'])) ?></td>
                     <td><?= e(loan_date($row['due_date'])) ?></td>
@@ -107,10 +109,11 @@ require __DIR__ . '/../includes/member_header.php';
         <p class="empty">No returned books yet.</p>
     <?php else: ?>
         <table>
-            <thead><tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Returned</th></tr></thead>
+            <thead><tr><th></th><th>Book</th><th>Borrowed</th><th>Due</th><th>Returned</th></tr></thead>
             <tbody>
             <?php foreach ($history as $row): ?>
                 <tr>
+                    <td><?= book_cover_html($row['title']) ?></td>
                     <td><?= e($row['title']) ?></td>
                     <td><?= e(loan_date($row['loan_date'])) ?></td>
                     <td><?= e(loan_date($row['due_date'])) ?></td>
