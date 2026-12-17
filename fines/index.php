@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/fine_functions.php';
+require_once __DIR__ . '/../includes/roles.php';
 
 require_role(['admin', 'librarian']);
 
@@ -152,11 +153,13 @@ require __DIR__ . '/../includes/header.php';
                                 <input type="hidden" name="id" value="<?= (int) $row['id'] ?>">
                                 <button type="submit" class="btn btn-small">Mark paid</button>
                             </form>
-                            <form method="post" action="waive.php" class="inline-form"
-                                  onsubmit="return confirm('Waive (forgive) this fine?');">
-                                <input type="hidden" name="id" value="<?= (int) $row['id'] ?>">
-                                <button type="submit" class="btn btn-small btn-secondary">Waive</button>
-                            </form>
+                            <?php if (user_is_admin()): ?>
+                                <form method="post" action="waive.php" class="inline-form"
+                                      onsubmit="return confirm('Waive (forgive) this fine?');">
+                                    <input type="hidden" name="id" value="<?= (int) $row['id'] ?>">
+                                    <button type="submit" class="btn btn-small btn-secondary">Waive</button>
+                                </form>
+                            <?php endif; ?>
                         <?php endif; ?>
                     </td>
                 </tr>

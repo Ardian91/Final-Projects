@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../config/database.php'; # change later!
 
-require_role(['admin', 'librarian']);
+require_role(['admin']);
 
 // Days a member stays deactivated before the membership is deleted.
 if (!defined('DEACTIVATION_DAYS')) {
